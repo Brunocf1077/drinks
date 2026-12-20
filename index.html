@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Meus Drinks · Bruno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14110f; --card:#1e1a17; --card2:#26211d; --line:#3a322b;
+    --ink:#f3ece4; --muted:#b3a698; --amber:#e0a458; --amber2:#c7873a;
+    --stir:#7fb3a6; --shake:#e07a5f; --build:#a8a0d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+  header{padding:42px 0 20px;border-bottom:1px solid var(--line)}
+  .eyebrow{color:var(--amber);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  h1{font-family:Fraunces,Georgia,serif;font-size:44px;line-height:1.05;margin:6px 0 10px;font-weight:700}
+  .sub{color:var(--muted);font-size:15px}
+  .toolbar{position:sticky;top:0;z-index:5;background:rgba(20,17,15,.94);backdrop-filter:blur(8px);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+  .search{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;outline:none}
+  .search:focus{border-color:var(--amber)}
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+  .chip.on{background:var(--amber);border-color:var(--amber);color:#1a140e}
+  .sec-title{font-family:Fraunces,Georgia,serif;font-size:24px;margin:30px 0 12px}
+  .grid{display:grid;gap:12px}
+  .drink{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .drink summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:12px}
+  .drink summary::-webkit-details-marker{display:none}
+  .drink[open] summary{border-bottom:1px solid var(--line);background:var(--card2)}
+  .name{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;border:1px solid currentColor}
+  .t-mexer{color:var(--stir)} .t-bater{color:var(--shake)} .t-montar{color:var(--build)}
+  .t-base{color:var(--amber)}
+  .chev{color:var(--muted);transition:transform .2s;font-size:14px}
+  .drink[open] .chev{transform:rotate(90deg)}
+  .body{padding:16px 18px 20px}
+  .label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
+  ul.ing{list-style:none;margin-bottom:16px}
+  ul.ing li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  ul.ing li:last-child{border-bottom:0}
+  .qty{min-width:92px;color:var(--amber);font-weight:600;font-variant-numeric:tabular-nums}
+  ol.steps{padding-left:20px;margin-bottom:12px}
+  ol.steps li{margin:6px 0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-top:8px}
+  .meta b{color:var(--ink);font-weight:500}
+  .var{margin-top:14px;background:var(--card2);border-radius:10px;padding:12px 14px;font-size:14px}
+  .var p{margin:4px 0}
+  .var b{color:var(--amber)}
+  .note{margin-top:12px;font-size:14px;color:var(--muted);border-left:3px solid var(--amber2);padding-left:10px}
+  .missing{color:var(--shake)}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .box ul{padding-left:18px}
+  .box li{margin:7px 0}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .bottle{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+  .rules{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:620px){.rules{grid-template-columns:1fr 1fr 1fr}}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .rule h3{font-size:15px;margin-bottom:4px}
+  .rule p{font-size:14px;color:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:30px 0;display:none}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:40px 0 30px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="eyebrow">Bar de casa</div>
+  <h1>Meus Drinks</h1>
+  <p class="sub">Receitas do jeito que eu faço — sem xarope, sem cereja, taça sempre gelada.</p>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="Buscar drink ou ingrediente…" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <h2 class="sec-title">Receitas</h2>
+  <div class="grid" id="list"></div>
+  <p class="empty" id="empty">Nenhum drink encontrado.</p>
+
+  <h2 class="sec-title">Regras gerais</h2>
+  <div class="rules">
+    <div class="rule"><h3 class="t-mexer">Mexer</h3><p>Só destilados e vermute (Martini, Manhattan, Negroni, Boulevardier). Nunca bater.</p></div>
+    <div class="rule"><h3 class="t-bater">Bater</h3><p>Drinks com cítrico (Daiquiri, Fitzgerald) vão na coqueteleira.</p></div>
+    <div class="rule"><h3 style="color:var(--amber)">Taça gelada</h3><p>Sempre. Freezer ou gelo com água enquanto prepara.</p></div>
+  </div>
+
+  <h2 class="sec-title">Preferências</h2>
+  <div class="box">
+    <ul>
+      <li><b>Sem xarope:</b> açúcar refinado ou torrão — 1 colher de chá rasa ≈ 4 g ≈ 1 torrão. Dissolver no limão/bitter <b>antes</b> do gelo.</li>
+      <li><b>Sem cereja:</b> casca de laranja no lugar.</li>
+      <li><b>Vermutes abertos:</b> geladeira, usar em até ~1 mês.</li>
+    </ul>
+    <div class="label" style="margin-top:14px">Garrafas que tenho</div>
+    <div class="bar">
+      <span class="bottle">Gin Bulldog London Dry</span>
+      <span class="bottle">Martini Extra Dry</span>
+      <span class="bottle">Martini Rosso</span>
+      <span class="bottle">Bourbon</span>
+    </div>
+  </div>
+</main>
+
+<footer>Beba com moderação · BP</footer>
+
+<script>
+const DRINKS = [
+  {
+    nome:"Dry Martini", base:"Gin", metodo:"Mexer", copo:"Taça gelada",
+    guarn:"Casca de limão-siciliano ou azeitona",
+    ing:[["60 ml","Gin London Dry"],["15 ml","Vermute seco (80/20) — ou 10 ml (6:1)"],["1 dash","Orange bitters (opcional)"]],
+    passos:["Mexer com gelo.","Coar em taça gelada.","Finalizar com casca de limão-siciliano ou azeitona."]
+  },
+  {
+    nome:"Manhattan", base:"Bourbon", metodo:"Mexer", copo:"Taça gelada",
+    guarn:"Casca de laranja",
+    ing:[["60 ml","Bourbon"],["30 ml","Vermute Rosso"],["2 dashes","Angostura"]],
+    passos:["Mexer com gelo.","Coar em taça gelada.","Casca de laranja."],
+    variacoes:[["Dry","vermute seco no lugar do Rosso + casca de limão"],["Perfect","15 ml Rosso + 15 ml seco"]]
+  },
+  {
+    nome:"Old Fashioned", base:"Bourbon", metodo:"Mexer", copo:"Copo baixo, pedra grande",
+    guarn:"Casca de laranja",
+    ing:[["1 torrão","ou 1 colher de chá rasa de açúcar"],["2–3 dashes","Angostura"],["1 c. chá","Água"],["60 ml","Bourbon"]],
+    passos:["Macerar açúcar + bitter + água até dissolver.","Pedra grande de gelo.","Adicionar o bourbon e mexer 20–30 s.","Casca de laranja."]
+  },
+  {
+    nome:"Boulevardier", base:"Bourbon", metodo:"Mexer", copo:"Copo baixo ou taça",
+    guarn:"Casca de laranja",
+    ing:[["45 ml","Bourbon"],["30 ml","Campari"],["30 ml","Vermute Rosso"]],
+    passos:["Mexer com gelo.","Casca de laranja."]
+  },
+  {
+    nome:"Negroni", base:"Gin", metodo:"Mexer", copo:"Copo baixo, pedra grande",
+    guarn:"Casca de laranja",
+    ing:[["30 ml","Gin London Dry"],["30 ml","Campari"],["30 ml","Vermute Rosso"]],
+    passos:["Mexer direto no copo baixo com pedra grande de gelo.","Casca de laranja."]
+  },
+  {
+    nome:"Daiquiri", base:"Rum", metodo:"Bater", copo:"Coupe gelada",
+    guarn:"—",
+    ing:[["2 c. chá rasas","Açúcar (~8 g) ou 2 torrões"],["25 ml","Suco de limão-taiti"],["60 ml","Rum branco"]],
+    passos:["Dissolver o açúcar no limão.","Adicionar rum e gelo.","Bater.","Dupla coagem em coupe gelada."]
+  },
+  {
+    nome:"Fitzgerald", base:"Gin", metodo:"Bater", copo:"Taça gelada",
+    guarn:"Casca de limão-siciliano",
+    ing:[["3 c. chá rasas","Açúcar (~12 g) ou 3 torrões"],["22 ml","Suco de limão-siciliano"],["45 ml","Gin London Dry"],["2 dashes","Angostura"]],
+    passos:["Dissolver o açúcar no limão.","Adicionar gin, bitter e gelo.","Bater 10–15 s e coar.","Casca de limão-siciliano."]
+  },
+  {
+    nome:"Jorge Amado", base:"Cachaça", metodo:"Montar", copo:"Copo baixo",
+    guarn:"—",
+    ing:[["1","Limão-taiti em pedaços"],["1 c. chá","Açúcar"],["½","Polpa de maracujá"],["50 ml","Cachaça Gabriela"]],
+    passos:["Macerar limão + açúcar.","Juntar o maracujá.","Completar com gelo e cachaça.","Mexer."]
+  },
+  {
+    nome:"Mojito", base:"Rum", metodo:"Montar", copo:"Copo alto",
+    guarn:"Ramo de hortelã",
+    ing:[["8–10 folhas","Hortelã"],["2 c. chá","Açúcar (~8 g) ou 2 torrões"],["25 ml","Suco de limão-taiti"],["50 ml","Rum branco"],["60–90 ml","Água com gás"]],
+    passos:["Mexer hortelã + açúcar + limão até dissolver (pressionar a hortelã de leve).","Encher de gelo.","Adicionar rum e mexer.","Completar com água com gás."]
+  }
+];
+
+const BASES = ["Todos","Gin","Bourbon","Rum","Cachaça","Mexer","Bater"];
+let filtro = "Todos";
+const $ = s => document.querySelector(s);
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+
+function chips(){
+  $("#chips").innerHTML = BASES.map(b=>`<button class="chip${b===filtro?" on":""}" data-b="${b}">${b}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{filtro=c.dataset.b;chips();render();});
+}
+
+function card(d){
+  const m = d.metodo.toLowerCase();
+  const vars = d.variacoes ? `<div class="var">${d.variacoes.map(v=>`<p><b>${v[0]}:</b> ${v[1]}</p>`).join("")}</div>` : "";
+  return `<details class="drink">
+    <summary>
+      <span class="name">${d.nome}</span>
+      <span class="tags"><span class="tag t-base">${d.base}</span><span class="tag t-${m}">${d.metodo}</span></span>
+      <span class="chev">▶</span>
+    </summary>
+    <div class="body">
+      <div class="label">Ingredientes</div>
+      <ul class="ing">${d.ing.map(i=>`<li><span class="qty">${i[0]}</span><span>${i[1]}</span></li>`).join("")}</ul>
+      <div class="label">Preparo</div>
+      <ol class="steps">${d.passos.map(p=>`<li>${p}</li>`).join("")}</ol>
+      <div class="meta"><span>Copo: <b>${d.copo}</b></span><span>Guarnição: <b>${d.guarn}</b></span></div>
+      ${vars}
+    </div>
+  </details>`;
+}
+
+function render(){
+  const q = norm($("#q").value.trim());
+  const out = DRINKS.filter(d=>{
+    const okF = filtro==="Todos" || d.base===filtro || d.metodo===filtro;
+    const txt = norm(d.nome+" "+d.ing.map(i=>i.join(" ")).join(" "));
+    return okF && (!q || txt.includes(q));
+  });
+  $("#list").innerHTML = out.map(card).join("");
+  $("#empty").style.display = out.length ? "none" : "block";
+}
+
+$("#q").addEventListener("input",render);
+chips(); render();
+</script>
+</body>
+</html>
