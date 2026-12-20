@@ -93,8 +93,8 @@
 
   <h2 class="sec-title">Regras gerais</h2>
   <div class="rules">
-    <div class="rule"><h3 class="t-mexer">Mexer</h3><p>Só destilados e vermute (Martini, Manhattan, Negroni, Boulevardier). Nunca bater.</p></div>
-    <div class="rule"><h3 class="t-bater">Bater</h3><p>Drinks com cítrico (Daiquiri, Fitzgerald) vão na coqueteleira.</p></div>
+    <div class="rule"><h3 class="t-mexer">Mexer</h3><p>Só destilados e vermute (Boulevardier, Dry Martini, Manhattan, Negroni). Nunca bater. Bailarina por 20–30 s, até o copo ficar bem gelado.</p></div>
+    <div class="rule"><h3 class="t-bater">Bater</h3><p>Drinks com cítrico (Daiquiri, Fitzgerald) vão na coqueteleira, 10–15 s.</p></div>
     <div class="rule"><h3 style="color:var(--amber)">Taça gelada</h3><p>Sempre. Freezer ou gelo com água enquanto prepara.</p></div>
   </div>
 
@@ -107,10 +107,10 @@
     </ul>
     <div class="label" style="margin-top:14px">Garrafas que tenho</div>
     <div class="bar">
+      <span class="bottle">Bourbon</span>
       <span class="bottle">Gin Bulldog London Dry</span>
       <span class="bottle">Martini Extra Dry</span>
       <span class="bottle">Martini Rosso</span>
-      <span class="bottle">Bourbon</span>
     </div>
   </div>
 </main>
@@ -123,32 +123,32 @@ const DRINKS = [
     nome:"Dry Martini", base:"Gin", metodo:"Mexer", copo:"Taça gelada",
     guarn:"Casca de limão-siciliano ou azeitona",
     ing:[["60 ml","Gin London Dry"],["15 ml","Vermute seco (80/20) — ou 10 ml (6:1)"],["1 dash","Orange bitters (opcional)"]],
-    passos:["Mexer com gelo.","Coar em taça gelada.","Finalizar com casca de limão-siciliano ou azeitona."]
+    passos:["Mexer com gelo, com a bailarina, por 30 s.","Coar em taça gelada.","Finalizar com casca de limão-siciliano ou azeitona."]
   },
   {
     nome:"Manhattan", base:"Bourbon", metodo:"Mexer", copo:"Taça gelada",
     guarn:"Casca de laranja",
     ing:[["60 ml","Bourbon"],["30 ml","Vermute Rosso"],["2 dashes","Angostura"]],
-    passos:["Mexer com gelo.","Coar em taça gelada.","Casca de laranja."],
+    passos:["Mexer com gelo, com a bailarina, por 20–30 s.","Coar em taça gelada.","Casca de laranja."],
     variacoes:[["Dry","vermute seco no lugar do Rosso + casca de limão"],["Perfect","15 ml Rosso + 15 ml seco"]]
   },
   {
     nome:"Old Fashioned", base:"Bourbon", metodo:"Mexer", copo:"Copo baixo, pedra grande",
     guarn:"Casca de laranja",
     ing:[["1 torrão","ou 1 colher de chá rasa de açúcar"],["2–3 dashes","Angostura"],["1 c. chá","Água"],["60 ml","Bourbon"]],
-    passos:["Macerar açúcar + bitter + água até dissolver.","Pedra grande de gelo.","Adicionar o bourbon e mexer 20–30 s.","Casca de laranja."]
+    passos:["Macerar açúcar + bitter + água até dissolver.","Pedra grande de gelo.","Adicionar o bourbon e mexer com a bailarina por 20–30 s.","Casca de laranja."]
   },
   {
     nome:"Boulevardier", base:"Bourbon", metodo:"Mexer", copo:"Copo baixo ou taça",
     guarn:"Casca de laranja",
     ing:[["45 ml","Bourbon"],["30 ml","Campari"],["30 ml","Vermute Rosso"]],
-    passos:["Mexer com gelo.","Casca de laranja."]
+    passos:["Mexer com gelo, com a bailarina, por 20–30 s.","Casca de laranja."]
   },
   {
     nome:"Negroni", base:"Gin", metodo:"Mexer", copo:"Copo baixo, pedra grande",
     guarn:"Casca de laranja",
     ing:[["30 ml","Gin London Dry"],["30 ml","Campari"],["30 ml","Vermute Rosso"]],
-    passos:["Mexer direto no copo baixo com pedra grande de gelo.","Casca de laranja."]
+    passos:["Mexer direto no copo baixo, com pedra grande de gelo, por 15–20 s.","Casca de laranja."]
   },
   {
     nome:"Daiquiri", base:"Rum", metodo:"Bater", copo:"Coupe gelada",
@@ -166,17 +166,18 @@ const DRINKS = [
     nome:"Jorge Amado", base:"Cachaça", metodo:"Montar", copo:"Copo baixo",
     guarn:"—",
     ing:[["1","Limão-taiti em pedaços"],["1 c. chá","Açúcar"],["½","Polpa de maracujá"],["50 ml","Cachaça Gabriela"]],
-    passos:["Macerar limão + açúcar.","Juntar o maracujá.","Completar com gelo e cachaça.","Mexer."]
+    passos:["Macerar limão + açúcar.","Juntar o maracujá.","Completar com gelo e cachaça.","Mexer com a bailarina por ~10 s."]
   },
   {
     nome:"Mojito", base:"Rum", metodo:"Montar", copo:"Copo alto",
     guarn:"Ramo de hortelã",
     ing:[["8–10 folhas","Hortelã"],["2 c. chá","Açúcar (~8 g) ou 2 torrões"],["25 ml","Suco de limão-taiti"],["50 ml","Rum branco"],["60–90 ml","Água com gás"]],
-    passos:["Mexer hortelã + açúcar + limão até dissolver (pressionar a hortelã de leve).","Encher de gelo.","Adicionar rum e mexer.","Completar com água com gás."]
+    passos:["Mexer hortelã + açúcar + limão até dissolver (pressionar a hortelã de leve).","Encher de gelo.","Adicionar rum e mexer com a bailarina por ~10 s.","Completar com água com gás."]
   }
 ];
 
-const BASES = ["Todos","Gin","Bourbon","Rum","Cachaça","Mexer","Bater"];
+DRINKS.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+const BASES = ["Todos","Bourbon","Cachaça","Gin","Rum","Bater","Mexer"];
 let filtro = "Todos";
 const $ = s => document.querySelector(s);
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
